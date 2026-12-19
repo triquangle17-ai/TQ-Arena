@@ -1,10 +1,9 @@
 
  // =============================================================
- //  mods/enemies.js · RIVALS & WAVES
+ // mods/enemies.js · RIVALS & WAVES
  // =============================================================
 
 export const rivals = [
-  // 1. VANGUARD - Balanced enemy
   {
     id: "vanguard",
     look: "vanguard",
@@ -16,8 +15,6 @@ export const rivals = [
     sightRange: 35,
     attackRange: 18,
   },
-
-  // 2. RUSHER - Extremely aggressive
   {
     id: "rusher",
     look: "irregular",
@@ -29,8 +26,6 @@ export const rivals = [
     sightRange: 50,
     attackRange: 12,
   },
-
-  // 3. COWARD - Runs away from the player
   {
     id: "coward",
     look: "irregular",
@@ -42,8 +37,6 @@ export const rivals = [
     sightRange: 40,
     attackRange: 10,
   },
-
-  // 4. BREACHER - Heavy and powerful
   {
     id: "breacher",
     look: "breacher",
@@ -58,65 +51,55 @@ export const rivals = [
 ];
 
 // =============================================================
-// WAVES
+// THREE WAVES
 // =============================================================
 
 export const waves = [
-  // Wave 1 – Warm-up
-  { rival: "vanguard", count: 2, delay: 0 },
+  // WAVE 1 - Warm-up
+  { rival: "vanguard", count: 3, delay: 0 },
 
-  // Wave 2 – First rushers
+  // WAVE 2 - Mixed enemies
+  { rival: "rusher", count: 3, delay: 5 },
+  { rival: "coward", count: 2, delay: 3 },
   { rival: "vanguard", count: 2, delay: 3 },
-  { rival: "rusher", count: 2, delay: 3 },
 
-  // Wave 3 – Cowards introduced
-  { rival: "coward", count: 2, delay: 5 },
-  { rival: "rusher", count: 2, delay: 3 },
-
-  // Wave 4 – Heavy enemies
+  // WAVE 3 - Final assault
   { rival: "breacher", count: 2, delay: 5 },
-  { rival: "rusher", count: 3, delay: 3 },
-
-  // Wave 5 – Hard battle
-  { rival: "breacher", count: 2, delay: 5 },
-  { rival: "coward", count: 3, delay: 3 },
-  { rival: "rusher", count: 3, delay: 3 },
-
-  // Wave 6 – Final assault
-  { rival: "breacher", count: 3, delay: 5 },
   { rival: "rusher", count: 4, delay: 3 },
+  { rival: "vanguard", count: 2, delay: 3 },
 ];
+
 export const reason =
-  "Different enemy personalities create varied combat encounters. Waves gradually become harder.";
+  "Three progressively harder waves introduce different enemy personalities and create an exciting final battle.";
 
 // =============================================================
 // ENEMY AI
 // =============================================================
 
 export function think(rival, player, api) {
+  const name = rival.name.toLowerCase();
 
-  // RUSHER: Always aggressively pursues the player.
-  if (rival.id === "rusher") {
+  // RUSHER - Charges directly at the player.
+  if (name.includes("rusher")) {
     api.moveToward(rival, player);
     return;
   }
 
-  // COWARD: Keeps its distance from the player.
-  if (rival.id === "coward") {
-    const distance = api.distance(rival, player);
-
-    if (distance < 20) {
+  // COWARD - Runs away when approached.
+  if (name.includes("coward")) {
+    if (rival.distance < 20) {
       api.moveAway(rival, player);
+    } else if (rival.sees) {
+      api.moveToward(rival, player);
     }
-
     return;
   }
 
-  // BREACHER: Slowly advances towards the player.
-  if (rival.id === "breacher") {
+  // BREACHER - Slowly advances.
+  if (name.includes("breacher")) {
     api.moveToward(rival, player);
     return;
   }
 
-  // VANGUARD: Uses normal patrol → chase → attack AI.
+  // VANGUARD - Uses default AI.
 }
