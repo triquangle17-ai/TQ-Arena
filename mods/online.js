@@ -1,8 +1,4 @@
 
- // =============================================================
- //  mods/online.js · ONLINE ROOM
- // =============================================================
-
 export const online = {
   nickname: "Monkey",
   color: "#2ee6ff",
@@ -13,11 +9,6 @@ export const online = {
   reason: "Four consecutive tags reward skilled play with a full heal.",
 };
 
-// =============================================================
-// MATCH RULE
-// Four consecutive tags = restore maximum health.
-// =============================================================
-
 let consecutiveTags = 0;
 
 export function onTag(match, api) {
@@ -25,7 +16,8 @@ export function onTag(match, api) {
 
   if (consecutiveTags >= 4) {
     api.heal(100);
-    api.say(match, "FOUR-TAG STREAK! FULL HEALTH!");
+
+    // Reset the streak after the bonus.
     consecutiveTags = 0;
   }
 }
