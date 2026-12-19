@@ -62,7 +62,6 @@ export const rivals = [
 // =============================================================
 
 export const waves = [
-export const waves = [
   // Wave 1 – Warm-up
   { rival: "vanguard", count: 2, delay: 0 },
 
@@ -87,7 +86,6 @@ export const waves = [
   { rival: "breacher", count: 3, delay: 5 },
   { rival: "rusher", count: 4, delay: 3 },
 ];
-
 export const reason =
   "Different enemy personalities create varied combat encounters. Waves gradually become harder.";
 
