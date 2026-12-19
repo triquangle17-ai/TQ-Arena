@@ -22,7 +22,7 @@ export const game = {
 
   // The first message players read when the game starts.
   // Up to 80 letters.
-  welcome: "Welcome to the arena! Press L to see your locks.",
+  welcome: "Shoot all humans for 1 Zimbabwe dolla dolla or no banana",
 
   // Main colour: titles, buttons and your blaster's info.
   accent: "#795548",
