@@ -56,5 +56,5 @@ export const myBlaster = {
 //  "bounce to the next rival"… It writes the code inside onHit and
 //  gives you back this WHOLE file. The api it may use is in HOOKS.md.
 export function onHit(rival, shot, api, player) {
-  api.applyEffect(rival, "Frozen", 1000);
+  api.freeze(rival, 1);
 }
