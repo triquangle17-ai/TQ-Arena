@@ -55,18 +55,17 @@ export const rivals = [
 // =============================================================
 
 export const waves = [
-  // WAVE 1 - Warm-up
+  // WAVE 1 - Warm-up (3 rivals)
   { rival: "vanguard", count: 3, delay: 0 },
 
-  // WAVE 2 - Mixed enemies
+  // WAVE 2 - Mixed enemies (7 rivals)
   { rival: "rusher", count: 3, delay: 5 },
   { rival: "coward", count: 2, delay: 3 },
   { rival: "vanguard", count: 2, delay: 3 },
 
-  // WAVE 3 - Final assault
-  { rival: "breacher", count: 2, delay: 5 },
+  // WAVE 3 - Final assault (9 rivals)
   { rival: "rusher", count: 4, delay: 3 },
-  { rival: "vanguard", count: 2, delay: 3 },
+  { rival: "breacher", count: 5, delay: 5 },
 ];
 
 export const reason =
