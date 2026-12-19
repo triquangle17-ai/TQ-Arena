@@ -30,7 +30,7 @@ export const armory = {
   damage: 50,
   rpm: 400,
   magSize: 40,
-  reason: "big dmg = more banana",
+  reason: "big dmg = more big banana",
 };
 
 // STEP 2 · Your own blaster, on key 4.
@@ -44,7 +44,7 @@ export const myBlaster = {
   rpm: 500,
   magSize: 50,
   glow: "#FFFF00",
-  reason: "Banana",
+  reason: "Banana like banana like banana",
 };
 
 // EXTRA (only if you finish early) · a twin on key 3: same DPS,
