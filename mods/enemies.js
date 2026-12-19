@@ -62,26 +62,31 @@ export const rivals = [
 // =============================================================
 
 export const waves = [
-  // Wave 1 - Easy introduction
+export const waves = [
+  // Wave 1 – Warm-up
   { rival: "vanguard", count: 2, delay: 0 },
 
-  // Wave 2 - Introduces rushers
-  { rival: "rusher", count: 2, delay: 5 },
+  // Wave 2 – First rushers
   { rival: "vanguard", count: 2, delay: 3 },
+  { rival: "rusher", count: 2, delay: 3 },
 
-  // Wave 3 - Cowards and rushers
+  // Wave 3 – Cowards introduced
   { rival: "coward", count: 2, delay: 5 },
-  { rival: "rusher", count: 3, delay: 3 },
+  { rival: "rusher", count: 2, delay: 3 },
 
-  // Wave 4 - Final challenge
+  // Wave 4 – Heavy enemies
   { rival: "breacher", count: 2, delay: 5 },
   { rival: "rusher", count: 3, delay: 3 },
-  { rival: "vanguard", count: 3, delay: 3 },
-];
 
-// =============================================================
-// REASON
-// =============================================================
+  // Wave 5 – Hard battle
+  { rival: "breacher", count: 2, delay: 5 },
+  { rival: "coward", count: 3, delay: 3 },
+  { rival: "rusher", count: 3, delay: 3 },
+
+  // Wave 6 – Final assault
+  { rival: "breacher", count: 3, delay: 5 },
+  { rival: "rusher", count: 4, delay: 3 },
+];
 
 export const reason =
   "Different enemy personalities create varied combat encounters. Waves gradually become harder.";
